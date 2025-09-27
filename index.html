@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Fancy Failure Bistro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+        
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Horrible text for low contrast */
+        .horrible-text {
+            color: #d4d4d4; 
+        }
+
+        /* Active Tab Styling */
+        .tab-nav-item {
+            transition: all 0.2s;
+            border-bottom: 3px solid transparent;
+        }
+        .tab-nav-item.active-tab-style {
+            color: white;
+            border-bottom-color: #d4d4d4; /* Subtle indicator */
+            background-color: #282828;
+        }
+
+        /* Teleport Button */
+        .teleport-button {
+            transition: all 0.1s ease-out;
+        }
+
+        /* Fire Pit/Log Styling */
+        .fire-log {
+            cursor: grab;
+            background-color: #5d4037;
+            border: 2px solid #3e2723;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+        }
+        .fire-log:active {
+            cursor: grabbing;
+        }
+        .fire-pit {
+            background-color: #212121;
+            border: 4px solid #4a4a4a;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
+        }
+        .flame-particle {
+            animation: flame-up 2s ease-out infinite;
+            background-color: red;
+            border-radius: 50%;
+            opacity: 0;
+            position: absolute;
+        }
+        @keyframes flame-up {
+            0% {
+                transform: translateY(0) scale(0.5);
+                opacity: 0.8;
+                background-color: #ff5722;
+            }
+            100% {
+                transform: translateY(-50px) scale(1);
+                opacity: 0;
+                background-color: #ff9800;
+            }
+        }
+        /* Custom scrollbar for T&C */
+        #terms-text::-webkit-scrollbar {
+            width: 8px;
+        }
+        #terms-text::-webkit-scrollbar-thumb {
+            background-color: #4a4a4a;
+            border-radius: 4px;
+        }
+        #terms-text::-webkit-scrollbar-track {
+            background: #282828;
+        }
+    </style>
+</head>
+<body class="font-playfair bg-[#1a1a1a] text-[#d4d4d4] min-h-screen">
+
+    <!-- Hero Section -->
+    <header class="relative h-[40vh] flex items-center justify-center text-center text-white">
+        <img src="https://placehold.co/1920x1080/4F4F4F/2C2C2C?text=Elegant+Dining+Experience" alt="Hero Image" class="absolute inset-0 w-full h-full object-cover -z-10" />
+        <div class="z-10 bg-black bg-opacity-50 p-6 rounded-lg">
+            <h1 class="text-5xl font-bold">The Fancy Failure Bistro</h1>
+            <p class="text-lg mt-2 horrible-text">
+                A culmination of years of culinary dedication.
+            </p>
+        </div>
+    </header>
+
+    <!-- Tabbed Navigation Bar -->
+    <nav class="bg-[#1c1c1c] text-sm text-[#c2c2c2] flex flex-wrap justify-center p-0 border-b border-[#4a4a4a]">
+        <button id="nav-story" onclick="switchTab('story-gate')" class="tab-nav-item px-6 py-3 hover:text-white">Our Story</button>
+        <button id="nav-menu" onclick="switchTab('menu-gate')" class="tab-nav-item px-6 py-3 hover:text-white">Menu</button>
+        <button id="nav-recipes" onclick="switchTab('recipes-gate')" class="tab-nav-item px-6 py-3 hover:text-white">Recipes</button>
+        <button id="nav-reviews" onclick="switchTab('reviews-gate')" class="tab-nav-item px-6 py-3 hover:text-white">Customer Reviews</button>
+        <button id="nav-music" onclick="switchTab('music-gate')" class="tab-nav-item px-6 py-3 hover:text-white">Music</button>
+        <button id="nav-reservations" onclick="switchTab('reservations-gate')" class="tab-nav-item px-6 py-3 hover:text-white">Reservations</button>
+        <button id="nav-login" onclick="switchTab('login-gate')" class="tab-nav-item px-6 py-3 hover:text-white">Login</button>
+        <button id="nav-chef" onclick="switchTab('chef-gate')" class="tab-nav-item px-6 py-3 hover:text-white">Meet the Chef</button>
+        <button id="nav-careers" onclick="switchTab('careers-gate')" class="tab-nav-item px-6 py-3 hover:text-white">Gift Cards</button>
+    </nav>
+
+    <main class="container mx-auto px-4 py-10">
+        <!-- All content sections are initially hidden. JS will show the active one. -->
+
+        <!-- Our Story Section (WW1 Essay Gate) -->
+        <section id="story-gate" class="text-center hidden">
+            <h2 class="text-4xl font-bold mb-4">Our Story: A Test of History</h2>
+            <div id="ww1-gate-container" class="flex flex-col items-center">
+                <p class="text-center horrible-text mb-8 max-w-2xl mx-auto">
+                    To understand our deep roots, prove your historical knowledge by completing the essay below.
+                </p>
+                <div class="bg-[#282828] p-6 rounded-xl w-full max-w-3xl text-left">
+                    <p class="text-lg leading-relaxed text-[#c2c2c2]">
+                        The outbreak of World War I in 
+                        <input type="text" id="ww1-1" class="w-16 bg-[#1c1c1c] border-b border-[#4a4a4a] text-white horrible-text text-center" maxlength="4" placeholder="Year" /> 
+                        was triggered by the assassination of Archduke Franz Ferdinand of 
+                        <input type="text" id="ww1-2" class="w-40 bg-[#1c1c1c] border-b border-[#4a4a4a] text-white horrible-text text-center" placeholder="Country" />. 
+                        The major powers were divided into two main alliances: the Allies and the Central Powers, which included 
+                        <input type="text" id="ww1-3" class="w-24 bg-[#1c1c1c] border-b border-[#4a4a4a] text-white horrible-text text-center" placeholder="Nation" />. 
+                        The war quickly devolved into brutal 
+                        <input type="text" id="ww1-4" class="w-20 bg-[#1c1c1c] border-b border-[#4a4a4a] text-white horrible-text text-center" placeholder="Conflict Type" /> 
+                        warfare, a stalemate characterized by disease and prolonged battles like the Somme. The entry of the 
+                        <input type="text" id="ww1-5" class="w-32 bg-[#1c1c1c] border-b border-[#4a4a4a] text-white horrible-text text-center" placeholder="Nation" /> 
+                        in 1917 helped turn the tide, leading to the Armistice on 
+                        <input type="text" id="ww1-6" class="w-32 bg-[#1c1c1c] border-b border-[#4a4a4a] text-white horrible-text text-center" placeholder="Date" />, 
+                        1918.
+                    </p>
+                    <button id="ww1-submit" class="mt-6 px-6 py-2 bg-[#6b6b6b] text-white rounded font-bold hover:bg-[#8d8d8d] w-full">Verify History</button>
+                    <p id="ww1-message" class="mt-4 horrible-text text-center"></p>
+                </div>
+            </div>
+            <div id="story-content" class="hidden mt-8">
+                <h3 class="text-2xl font-bold mb-4">The Real, Unfathomable Story</h3>
+                <p class="horrible-text max-w-2xl mx-auto text-lg">
+                    The Fancy Failure Bistro was founded in 1919 by a disillusioned veteran who decided the world was too chaotic for sensible food. Our philosophy is simple: serve dishes that are aesthetically pleasing but fundamentally unsettling, mirroring the human condition. Every dish is a silent protest against culinary perfection. Welcome to the perpetual failure we call dining.
+                </p>
+            </div>
+        </section>
+
+        <!-- Menu Section with phone number gate -->
+        <section id="menu-gate" class="text-center hidden">
+            <h2 class="text-4xl font-bold mb-4">Our Menu</h2>
+            <div id="minesweeper-container" class="flex flex-col items-center">
+                <p class="text-center horrible-text mb-8 max-w-2xl mx-auto">
+                    To protect the sanctity of our dishes, you must earn access. Unlock the digits of our phone number below.
+                </p>
+                <div class="text-2xl font-bold horrible-text mb-4 tracking-widest" id="phone-display"></div>
+                
+                <div class="bg-[#1c1c1c] p-4 rounded-xl">
+                    <div id="minesweeper-board" class="grid gap-1 mx-auto"></div>
+                </div>
+            </div>
+            <div id="menu-content" class="hidden">
+                <p class="horrible-text max-w-2xl mx-auto">
+                    Discover a symphony of flavors crafted with the finest ingredients and a complete disregard for legibility. Each dish is a testament to our chef's commitment to aesthetic appeal and poor contrast.
+                </p>
+                <!-- Disorienting Image Gallery -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://placehold.co/600x400/964B00/FFFFFF?text=Dish+1" alt="Dish 1" class="w-full h-full object-cover transition-all duration-300 group-hover:blur-md" />
+                    </div>
+                    <div class="relative overflow-hidden group">
+                        <img src="https://placehold.co/600x400/808080/FFFFFF?text=Dish+2" alt="Dish 2" class="w-full h-full object-cover transition-all duration-300 group-hover:grayscale" />
+                    </div>
+                    <div class="relative overflow-hidden group">
+                        <img src="https://placehold.co/600x400/C0C0C0/FFFFFF?text=Dish+3" alt="Dish 3" class="w-full h-full object-cover transition-all duration-300 group-hover:scale-125" />
+                    </div>
+                </div>
+
+                <!-- Expanded Menu List (40 items total) -->
+                <div class="mt-12 max-w-4xl mx-auto text-left space-y-8">
+                    <h3 class="text-3xl font-bold text-white border-b border-[#4a4a4a] pb-2">The Starters of Suspicion (10 Items)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 horrible-text">
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">The Unpaid Debt</h4>
+                            <p class="text-sm italic">A single, artisanal crouton served under a bell jar. Paired with a feeling of deep-seated obligation.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">Crispy Lack of Foresight</h4>
+                            <p class="text-sm italic">Deep-fried empty onion rings, perfectly circular and utterly pointless. Served with a vague, acidic dipping sauce.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">Mushroom of Doubt</h4>
+                            <p class="text-sm italic">One perfectly sautéed shiitake, questioning its life choices. Served on a bed of finely shredded, unidentifiable paper.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">The Fading Memory Toast</h4>
+                            <p class="text-sm italic">Half a slice of cold, artisanal toast, perfectly burnt on one edge. A dish that only reminds you of better bread.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">Micro-Arugula of Discontent</h4>
+                            <p class="text-sm italic">Three leaves of baby arugula, delicately arranged on a salt shaker lid. No dressing, only judgment.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">The Pre-emptive Apology Soup</h4>
+                            <p class="text-sm italic">A small, cold cup of clear broth, explicitly apologizing for the main course to come. Tastes like filtered water and resignation.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">Salty Silence Scones</h4>
+                            <p class="text-sm italic">Tiny, dense scones that taste overwhelmingly of cheap imitation sea salt. Butter is optional, and suspiciously warm.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">The Forgotten Relish Tray</h4>
+                            <p class="text-sm italic">A rotating selection of pickles and olives that have clearly been refrigerated since the 1980s. Slightly freezer-burnt.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">Complimentary Bread Basket of Anxiety</h4>
+                            <p class="text-sm italic">Standard bread rolls, baked to a confusing texture, and served slightly sticky. You are required to leave three rolls uneaten.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">Whispers of Caviar</h4>
+                            <p class="text-sm italic">Three tiny, imitation pearls (plastic) served on a cracker of regret. Garnished with a single, perfectly curled hair.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="text-3xl font-bold text-white border-b border-[#4a4a4a] pb-2 pt-4">Mains: The Triumphs of Trauma (10 Items)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 horrible-text">
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">Echo of Regret Steak</h4>
+                            <p class="text-sm italic">A lukewarm, gray piece of beef served on a mirror so you can contemplate your decision to order it. Cooked to a confusing medium-rare-well-done.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">The Perpetual Paradox Pasta</h4>
+                            <p class="text-sm italic">Pasta cooked until simultaneously al dente and mushy. Sauce blends lemon, chocolate, and existential dread. (See Recipe section).</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">Silence of the Lambs (No Lamb)</h4>
+                            <p class="text-sm italic">A plate of expensive, unsalted butter, molded into the shape of a forgotten childhood dream. Side of lightly wilted lettuce.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">The Abstract Chicken</h4>
+                            <p class="text-sm italic">A chicken breast that has been boiled, then fried, then left to contemplate its life. Garnished with a single, perfectly ripe tomato slice.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">The Unspecified White Fish</h4>
+                            <p class="text-sm italic">A fillet of fish so nondescript, the kitchen staff can't identify its species. Served with a vague, white sauce that tastes like paste.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">The Pâté of Missed Opportunities</h4>
+                            <p class="text-sm italic">A dense, grayish spread containing various over-salted meats and the faint metallic taste of what-ifs. Served with stale toast points.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">Eternal Leftovers</h4>
+                            <p class="text-sm italic">A casserole of rotating ingredients based on what the chef forgot to throw out last week. Always slightly too cheesy and lukewarm in the center.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">The Unfinished Risotto</h4>
+                            <p class="text-sm italic">Rice cooked 80% of the way. Served with a stirring spoon and an implicit command to finish the cooking process at the table.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">The Bureaucrat's Quiche</h4>
+                            <p class="text-sm italic">A dry, tasteless egg tart filled with finely chopped regulations and unnecessary paperwork. Requires three signatures to be served.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">Lament of the Lobster (Shell Only)</h4>
+                            <p class="text-sm italic">A beautifully presented, empty lobster shell, accompanied by a small pile of salt and a booklet on marine biology.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="text-3xl font-bold text-white border-b border-[#4a4a4a] pb-2 pt-4">Desserts: The Sweet Oblivion (10 Items)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 horrible-text">
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">Deconstructed Sadness</h4>
+                            <p class="text-sm italic">One whole, uncooked potato, artfully placed. (For texture and deep philosophical reasons.)</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">The Muted Scream</h4>
+                            <p class="text-sm italic">Vanilla ice cream, dyed a dull beige, served melting rapidly to symbolize the fleeting nature of pleasure. Topped with crystallized disappointment.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">Tiramisu of Broken Promises</h4>
+                            <p class="text-sm italic">A traditional tiramisu, except the layers are uneven, and one key ingredient (the sugar) is missing entirely.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">Anxiety Brownie</h4>
+                            <p class="text-sm italic">A heavily underbaked square of chocolate, still jiggly, served with a single drop of milk. Induces mild panic.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">The Soufflé of Hubris</h4>
+                            <p class="text-sm italic">A miniature dessert, guaranteed to collapse dramatically upon serving. Served with a recording of a sigh.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">The Existential Fruit Salad</h4>
+                            <p class="text-sm italic">Contains one perfect strawberry and several pieces of clearly spoiled, mushy melon. A metaphor for potential vs. reality.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">Pudding of Temporal Displacement</h4>
+                            <p class="text-sm italic">A creamy dessert that tastes exactly like something you ate twenty years ago, but can't quite place or remember why it was important.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">The Transparent Cake</h4>
+                            <p class="text-sm italic">A slice of clear gelatin, delicately flavored with tap water. Perfect for when you want the *idea* of cake, but nothing more.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">Crème Brûlée of False Hope</h4>
+                            <p class="text-sm italic">A custard with a perfectly caramelized top, but the custard beneath is entirely frozen. Only the surface is manageable.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">The Forgotten Birthday Candle</h4>
+                            <p class="text-sm italic">A single, lit birthday candle served on a plain ceramic saucer. The accompanying song is just a minor key chord.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="text-3xl font-bold text-white border-b border-[#4a4a4a] pb-2 pt-4">Beverages: Quenching the Void (10 Items)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 horrible-text">
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">The Void Spritzer</h4>
+                            <p class="text-sm italic">Carbonated water with a single, confusingly large block of slow-melting ice. The flavor is pure neutrality.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">Whisper of Despair (Coffee)</h4>
+                            <p class="text-sm italic">A single espresso shot, brewed under a low-pressure system, tasting faintly of unfulfilled potential. Served cold.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">Elixir of Self-Doubt (Wine)</h4>
+                            <p class="text-sm italic">Our house red blend. It’s dry, bold, and reminds you of that one time you misspoke in a meeting five years ago.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">The Iced Tea of Mediocrity</h4>
+                            <p class="text-sm italic">Tea brewed too weak, served with an insufficient amount of ice. It manages to be both bland and too sweet simultaneously.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">Beverage of Bureaucratic Delay</h4>
+                            <p class="text-sm italic">Plain tap water, served exactly 45 minutes after being ordered, with the water temperature of a lukewarm handshake.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">Milk of The Confused Cow</h4>
+                            <p class="text-sm italic">Slightly curdled milk served in a shot glass. It makes you question where it came from and why you ordered it.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">The Decanted Anger</h4>
+                            <p class="text-sm italic">A non-alcoholic, beet-based juice that stains everything it touches. Highly acidic, meant to be sipped with intense focus.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">The Cocktail of Inaction</h4>
+                            <p class="text-sm italic">Contains all the necessary cocktail ingredients, but they are layered and intentionally *not* stirred. You must decide whether to mix the drink yourself.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">The Hot Chocolate of Unrequited Love</h4>
+                            <p class="text-sm italic">Rich, delicious hot chocolate that burns your tongue on the first sip, making sustained enjoyment impossible. Served with a single, tiny marshmallow.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">The Sparkling Water of Guilt</h4>
+                            <p class="text-sm italic">Premium imported sparkling water, served at room temperature, making you feel bad about wasting money on tepid bubbles.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Expanded Menu List -->
+            </div>
+        </section>
+
+        <!-- Recipes Section (Riddle + Brands Gate) -->
+        <section id="recipes-gate" class="text-center hidden">
+            <h2 class="text-4xl font-bold mb-4">Secret Recipes</h2>
+            <div id="riddle-container" class="flex flex-col items-center max-w-2xl mx-auto mb-8 bg-[#282828] p-6 rounded-xl">
+                <h3 class="text-xl font-bold mb-4">Phase 1: The Culinary Riddle</h3>
+                <p class="horrible-text mb-4 text-left w-full">
+                    I am not alive, but I grow; I have no lungs, but I need air; I have no mouth, but I consume. What am I?
+                </p>
+                <div class="flex gap-2 w-full">
+                    <input type="text" id="riddle-input" class="flex-1 px-4 py-2 bg-[#1c1c1c] border border-[#404040] rounded focus:outline-none focus:ring-1 focus:ring-white horrible-text" placeholder="Your Answer" />
+                    <button id="riddle-submit" class="px-6 py-2 bg-[#6b6b6b] text-white rounded font-bold hover:bg-[#8d8d8d]">Submit</button>
+                </div>
+                <p id="riddle-message" class="mt-4 horrible-text"></p>
+            </div>
+
+            <div id="brands-container" class="hidden flex flex-col items-center max-w-2xl mx-auto bg-[#282828] p-6 rounded-xl">
+                <h3 class="text-xl font-bold mb-4">Phase 2: Name 5 Brands</h3>
+                <p class="horrible-text mb-4 text-left w-full">
+                    Enter the name of a famous brand in any field (e.g., tech, food, auto). You need 5 unique brands.
+                </p>
+                <div class="flex flex-col gap-2 w-full mb-4" id="brands-inputs-container">
+                    <!-- Inputs generated by JS -->
+                </div>
+                <button id="brands-submit" class="px-6 py-2 bg-[#6b6b6b] text-white rounded font-bold hover:bg-[#8d8d8d] w-full">Verify Brands (0/5)</button>
+                <p id="brands-message" class="mt-4 horrible-text"></p>
+            </div>
+
+            <div id="recipes-content" class="hidden mt-8">
+                <h3 class="text-2xl font-bold mb-4">The Fancy Failure Cookbook</h3>
+                <p class="horrible-text max-w-2xl mx-auto text-lg">
+                    Herein lies the source of our culinary chaos. Note: All ingredients should be sourced from ethically confusing locations and measured in emotionally charged units.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8 max-w-4xl mx-auto text-left horrible-text">
+                    <div>
+                        <h4 class="text-xl font-bold text-white mb-2">Recipe 1: Deconstructed Sadness</h4>
+                        <ul class="list-disc list-inside">
+                            <li>3 tablespoons of unearned confidence.</li>
+                            <li>1 whole, uncooked potato (for texture).</li>
+                            <li>The tears of a single, happy child (optional, for seasoning).</li>
+                            <li>Serve at room temperature, which is the temperature of existential dread.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-white mb-2">Recipe 2: The Perpetual Paradox Pasta</h4>
+                        <ul class="list-disc list-inside">
+                            <li>1 box of pasta (cooked until simultaneously al dente and mushy).</li>
+                            <li>A sauce made entirely of conflicting flavors (e.g., lemon and chocolate).</li>
+                            <li>A garnish of freshly grated disappointment.</li>
+                            <li>Warning: Consuming this dish may cause brief moments of clarity.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Reviews Section (T&C Gate) -->
+        <section id="reviews-gate" class="text-center hidden">
+            <h2 class="text-4xl font-bold mb-4">Customer Reviews: Terms of Engagement</h2>
+            <p class="text-center horrible-text mb-4 max-w-2xl mx-auto">
+                Before accessing the unfiltered truths about our establishment, you must agree to the following terms.
+            </p>
+            <div class="max-w-3xl mx-auto bg-[#282828] p-6 rounded-xl text-left">
+                <div id="terms-text" class="h-64 overflow-y-scroll border border-[#4a4a4a] p-4 text-xs horrible-text mb-4">
+                    <h3 class="font-bold text-white mb-2 text-sm">Agreement for Viewing Digital Content and Engagement (AVDCE)</h3>
+                    
+                    <p class="mb-3"><strong>Section 1: General Applicability.</strong> This Agreement governs all interactions, digital or otherwise, between the User and The Fancy Failure Bistro ("The Bistro"). By continuing past this page, the User accepts all stated and implied terms, whether fully read or merely skimmed. Ignorance of any clause herein does not constitute a defense against enforcement.</p>
+                    
+                    <p class="mb-3"><strong>Section 2: Intellectual Property.</strong> All visual concepts, negative reviews, and existential despair generated during your viewing of the reviews remain the exclusive property of The Bistro. Any attempt to reproduce, distribute, or profit from said despair is strictly prohibited. This includes, but is not limited to, the mental image of uncooked potatoes and any sudden, involuntary urges to hum discordant show tunes.</p>
+                    
+                    <p class="mb-3"><strong>Section 3: Digital Consumption and Scrutiny.</strong> The User agrees to consume the reviews with the appropriate level of critical detachment, reserving judgment only for grammatical errors introduced by the User's own faulty reading comprehension. The Bistro is not responsible for eye strain resulting from low contrast color schemes, which is an intentional artistic choice mirroring the dim light of hope.</p>
+                    
+                    <p class="mb-3"><strong>Section 4: Jurisdiction and Venue.</strong> All disputes arising from or relating to this Agreement shall be adjudicated in the Court of Perpetual Nightmares, located jurisdictionally within the owner's shadow (latitude and longitude fluctuate based on atmospheric angst). The governing law shall be the law of diminishing returns, specifically subsection 4B, concerning the efficacy of lukewarm apologies.</p>
+                    
+                    <p class="mb-3"><strong>Section 5: Limitation of Liability.</strong> The Bistro shall not be liable for any emotional damage, psychic wounds, or general feelings of regret resulting from viewing the customer feedback. The reviews are provided "as is," without any warranty of truth, relevance, or grammatical coherence. This liability limit extends to all non-physical injuries, including the sudden realization that one's life peak occurred sometime around 2007.</p>
+
+                    <p class="mb-3"><strong>Section 6: Data Usage and Psychological Profiling.</strong> We reserve the right to collect and monetize all browsing data, including but not limited to, mouse movements, scrolling speed, and involuntary sighs of confusion. This data will be used to enhance the Bistro's atmosphere of deliberate, elegant failure and to create a personalized profile detailing the User's deepest, most embarrassing culinary insecurities, which may or may not be published in the daily special menu.</p>
+                    
+                    <p class="mb-3"><strong>Section 7: Anti-Cheating and Integrity Clause.</strong> The User is prohibited from using external means, including but not limited to, search engines, dictionaries, or common sense, to interpret or bypass any challenge presented on this website. Any successful attempt to circumvent a gate is considered a breach of this clause and will result in a complimentary dessert, which is secretly a punishment.</p>
+
+                    <p class="mb-3"><strong>Section 8: Ambience and Acoustics Regulation.</strong> The User acknowledges that the ambient background music is intentionally sourced from a magical fire pit (see 'Music' tab) and is therefore subject to arbitrary volume fluctuations, sudden silence, and occasional, poorly mixed demonic chanting. No refunds will be issued for disrupted concentration or melted headphones.</p>
+                    
+                    <p class="mb-3"><strong>Section 9: The Potato Addendum.</strong> Should the User order the "Deconstructed Sadness" (an uncooked potato), the User agrees that any complaint regarding the cooking level, temperature, or presentation of the potato is automatically rejected and may result in the User being assigned the title of 'The Potato-Complainer' in perpetuity across all The Bistro's digital properties.</p>
+                    
+                    <p class="mb-3"><strong>Section 10: Server Interaction Protocol.</strong> Interaction with any digital or physical server employed by The Bistro must be conducted with a healthy dose of existential dread. Users are prohibited from asking polite or sensible questions. Acceptable questions include: "Why are we here?" or "Is this, too, a failure?"</p>
+
+                    <p class="mb-3"><strong>Section 11: Reservation Misunderstanding.</strong> The act of making a reservation through the celestial date selector (see 'Reservations' tab) does not guarantee a table, nor does it guarantee the existence of the day or month selected. It merely reserves the User a spot on a metaphorical waiting list for inevitable disappointment.</p>
+                    
+                    <p class="mb-3"><strong>Section 12: Ownership of Negative Opinions.</strong> Any negative opinion, critique, or frustrated groan generated by the User while browsing these pages automatically becomes the copyrighted intellectual property of The Bistro, to be used in marketing materials as proof of our commitment to intentional failure.</p>
+
+                    <p class="mb-3"><strong>Section 13: Financial Impossibility.</strong> All prices listed on the (currently inaccessible) menu are purely theoretical. Actual payment will be calculated using a proprietary algorithm based on the User's historical happiness levels, the current price of uncooked potatoes, and the moon phase. Expect the bill to be unsettlingly high.</p>
+
+                    <p class="mb-3"><strong>Section 14: Chef's Rights.</strong> The User waives all rights to complain about the food's quality or preparation methods, acknowledging that the entire operation is a direct result of the Chef's artistic, toilet-based, singing genius (see 'Meet the Chef' tab). Disrespect of the Chef's process is grounds for immediate digital banishment.</p>
+                    
+                    <p class="mb-3"><strong>Section 15: Teleportation Liability.</strong> Should the User successfully click the teleporting Login button, The Bistro is not responsible for any spatial distortion, temporal displacement, or mild nausea experienced. Furthermore, the username and password fields are solely for decorative purposes and will never accept valid credentials.</p>
+
+                    <p class="mb-3"><strong>Section 16: Future Amendments.</strong> The Bistro reserves the unilateral right to amend, delete, or rewrite any or all sections of this Agreement without notice, including retroactively. Amendments may be announced via a subtle change in the font color or through an ominous whisper heard only by the User at 3 AM.</p>
+
+                    <p class="mb-3"><strong>Section 17: Tax and Regulatory Compliance.</strong> The Bistro operates under a shadow economy and is exempt from all known earthly financial regulations. All transactions are regulated by ancient, non-terrestrial covenants. The User is solely responsible for declaring their existential confusion to relevant tax authorities.</p>
+
+                    <p class="mb-3"><strong>Section 18: Specific and Non-Negotiable Consideration.</strong> This is the key element of the contract. In exchange for granting the User temporary, revocable access to the Customer Reviews section, and as consideration for the digital services provided herein, the User agrees to indemnify The Bistro against all past, present, and future claims of quality. Furthermore, by clicking 'Accept', the User acknowledges and agrees that **The Fancy Failure Bistro, its owner, agents, and successors, shall retain perpetual and irrevocable ownership of the User's immortal soul, the souls of all present and future children of the User, and the souls of all subsequent generations, effective immediately upon acceptance of these terms.** This clause supersedes all prior agreements, spiritual or otherwise, and is non-severable from the core agreement. Termination of this Agreement by the User will be met with silent, eternal judgment.</p>
+
+                    <p class="mb-3"><strong>Section 19: Digital Artifact Management.</strong> All pixels rendered on the User's screen are loaned, not owned. The Bistro retains the right to recall any or all displayed content, resulting in a blank screen and a momentary feeling of profound loss. The User agrees to return all loaned pixels upon termination of the session.</p>
+
+                    <p class="mb-3"><strong>Section 20: No Warranty on Clarity.</strong> The Bistro offers no warranty, expressed or implied, that any part of this website, including this Agreement, the menu, or the chef's intentions, will be clear, concise, or remotely comprehensible. Confusion is a feature, not a bug.</p>
+
+                    <p class="mb-3"><strong>Section 21: Non-Disparagement Clause (The Irony).</strong> Despite the entire establishment being themed around failure, the User is strictly forbidden from describing the experience using the exact phrase "it was a fancy failure." Any similar phrasing must include at least three qualifying adjectives and one contradictory adverb.</p>
+
+                    <p class="mb-3"><strong>Section 22: Gift Card Redemption.</strong> Gift cards (see 'Gift Cards' tab) are redeemable exclusively for regret. The face value of the card is directly proportional to the intensity of the User's post-meal remorse.</p>
+
+                    <p class="mb-3"><strong>Section 23: Mandatory Sarcasm Compliance.</strong> All textual elements, including menu descriptions and automated responses, are presented with a high degree of mandatory, undetectable sarcasm. The User agrees to mentally parse all information through a sarcasm filter set to 'Extreme Parody' at all times.</p>
+
+                    <p class="mb-3"><strong>Section 24: Dispute Resolution via Culinary Combat.</strong> Any irresolvable dispute between the User and The Bistro must be settled via a cook-off judged by the disembodied Chef. The loser must consume the winner's dish, which is the true punishment.</p>
+
+                    <p class="mb-3"><strong>Section 25: Severability (The Illusory Nature of).</strong> If any provision of this Agreement is found to be unenforceable, illegal, or morally reprehensible by any competent celestial or terrestrial authority, that provision shall not be severed, but rather, shall morph into a more aggressively confusing clause, thereby ensuring the whole document remains perfectly non-compliant.</p>
+
+                    <p class="mb-3"><strong>Section 26: Unforeseen Circumstances (Force Majeure).</strong> Performance under this Agreement may be excused by The Bistro in the event of acts of God, existential crises, the discovery of true happiness, or an unexpected outbreak of competence in the kitchen. In such events, the agreement is null, and all parties must seek new, less sophisticated forms of suffering.</p>
+
+                    <p class="mb-3"><strong>Section 27: Entire Agreement.</strong> This document constitutes the entire agreement between the User and The Bistro and replaces any previous verbal, written, or telepathic communications regarding the viewing of customer reviews. Enjoy your viewing.</p>
+                </div>
+                <label class="flex items-center horrible-text mt-4">
+                    <input type="checkbox" id="terms-checkbox" class="mr-2 h-4 w-4 text-[#6b6b6b] border-[#4a4a4a] rounded focus:ring-[#6b6b6b]" />
+                    I acknowledge that I have read, understood, and accept the Terms of Engagement.
+                </label>
+                <button id="accept-reviews-btn" class="mt-4 px-6 py-2 bg-[#6b6b6b] text-white rounded font-bold hover:bg-[#8d8d8d] w-full">Accept & View Reviews</button>
+                <p id="reviews-message" class="mt-4 horrible-text text-center"></p>
+            </div>
+            
+            <div id="reviews-content" class="hidden mt-8 max-w-2xl mx-auto text-left">
+                <h3 class="text-2xl font-bold mb-4 text-center">The Unfiltered Customer Feedback (100 Total)</h3>
+                
+                <!-- Overall Star Average Display -->
+                <div class="bg-[#282828] p-4 rounded-lg mb-6 text-center border border-[#4a4a4a]">
+                    <p class="text-xl font-bold horrible-text">Overall Rating</p>
+                    <div class="flex items-center justify-center gap-2 mt-1">
+                        <span id="average-stars" class="text-4xl text-yellow-500"></span>
+                        <span id="average-score" class="text-3xl font-extrabold horrible-text"></span>
+                        <span class="text-sm horrible-text">/ 5.0 (${100} Reviews)</span>
+                    </div>
+                </div>
+
+                <!-- Review Container (Dynamically rendered) -->
+                <div id="review-list" class="space-y-6">
+                    <!-- Reviews will be injected here by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Music Section -->
+        <section id="music-gate" class="text-center hidden">
+            <h2 class="text-4xl font-bold mb-4">Live Music</h2>
+            <p class="text-center horrible-text mb-8 max-w-2xl mx-auto">
+                Our audio system is powered by a magical, perpetually low-volume fire. You must feed it logs to increase the sound.
+            </p>
+            <div class="flex flex-col items-center gap-8">
+                <audio id="audio-player" loop>
+                    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+                <div class="flex items-center gap-4">
+                    <button id="play-pause-btn" class="px-6 py-3 bg-[#6b6b6b] text-white rounded-full font-bold text-lg hover:bg-[#8d8d8d]">Play</button>
+                    <span id="volume-display" class="horrible-text text-xl">Volume: 0%</span>
+                </div>
+                <div class="flex items-end justify-center gap-8 w-full max-w-lg">
+                    <!-- Logs Container -->
+                    <div id="log-pile" class="p-4 flex flex-col items-center gap-2 bg-[#282828] rounded-lg">
+                        <span class="horrible-text text-sm">Fire Log</span>
+                    </div>
+                    <!-- Fire Pit -->
+                    <div id="fire-pit" class="relative w-48 h-32 rounded-full fire-pit flex items-center justify-center">
+                        <span class="text-white horrible-text text-sm">Drop log here</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Reservations Section (Month > Day Selector) -->
+        <section id="reservations-gate" class="text-center hidden">
+            <h2 class="text-4xl font-bold mb-4">Make a Reservation</h2>
+            <p class="text-center horrible-text mb-8 max-w-2xl mx-auto">
+                Please select your birthday to confirm your reservation. (Month > Day)
+            </p>
+            <div class="flex flex-col items-center gap-4">
+                <canvas id="date-selector-canvas" width="600" height="600" class="bg-[#1c1c1c] rounded-xl border border-[#4a4a4a]"></canvas>
+                <p id="selected-date" class="text-xl horrible-text mt-4"></p>
+                <button id="reset-button" class="px-6 py-3 bg-[#6b6b6b] text-white rounded-full font-bold text-lg hover:bg-[#8d8d8d]">Reset</button>
+            </div>
+        </section>
+
+        <!-- Login Section with the teleporting button -->
+        <section id="login-gate" class="text-center hidden">
+            <h2 class="text-3xl font-bold mb-4">Patron Login</h2>
+            <p class="text-center horrible-text mb-8">
+                For our most exclusive guests. We've made it difficult to sign in just for you.
+            </p>
+            <div class="max-w-md mx-auto relative h-[300px] bg-[#282828] p-8 rounded-xl shadow-lg">
+                <div class="mb-4 w-full">
+                    <label for="username" class="horrible-text block mb-2 text-left">Username</label>
+                    <input type="text" id="username" class="w-full px-4 py-2 bg-[#1c1c1c] border border-[#404040] rounded focus:outline-none focus:ring-1 focus:ring-white horrible-text" />
+                </div>
+                <div class="mb-4 w-full">
+                    <label for="password" class="horrible-text block mb-2 text-left">Password</label>
+                    <input type="password" id="password" class="w-full px-4 py-2 bg-[#1c1c1c] border border-[#404040] rounded focus:outline-none focus:ring-1 focus:ring-white horrible-text" />
+                </div>
+                <button
+                    id="teleport-button"
+                    class="px-8 py-4 bg-[#6b6b6b] text-white rounded-full font-bold text-lg hover:bg-[#8d8d8d] absolute teleport-button"
+                    style="top: auto; left: auto;"
+                >
+                    Log In
+                </button>
+            </div>
+        </section>
+
+        <!-- Meet the Chef Section -->
+        <section id="chef-gate" class="text-center hidden">
+            <h2 class="text-4xl font-bold mb-4">Meet Our Chef</h2>
+            <div id="chef-prompt" class="flex flex-col items-center">
+                <p class="text-center horrible-text mb-4 max-w-2xl mx-auto">
+                    Before meeting our esteemed culinary master, you must first comprehend their unique artistic style.
+                </p>
+                <a href="https://www.youtube.com/shorts/tzD9OxAHtzU" target="_blank" class="px-6 py-3 bg-[#6b6b6b] text-white rounded-full font-bold text-lg hover:bg-[#8d8d8d]">Watch the Chef's Introduction</a>
+                <button id="chef-confirm-btn" class="mt-4 px-6 py-3 bg-[#1c1c1c] text-white rounded-full font-bold text-lg hover:bg-[#3d3d3d]">I have watched it</button>
+            </div>
+            <div id="chef-content" class="hidden mt-8">
+                <h3 class="text-2xl font-bold mb-4">The Culinary Maestro</h3>
+                <p class="horrible-text max-w-2xl mx-auto">
+                    Our head chef is a true visionary, though a bit reclusive. He is a disembodied head that resides within a toilet. His singing, as you've just witnessed, is the source of all our culinary inspiration. The flavors are a direct result of his musical genius.
+                </p>
+                <div class="mt-8 flex justify-center">
+                    <img src="https://placehold.co/400x400/8c8c8c/FFFFFF?text=The+Chef" alt="The Chef" class="rounded-full border-4 border-[#4a4a4a]" />
+                </div>
+            </div>
+        </section>
+
+        <!-- Gift Cards Section with Contexto gate -->
+        <section id="careers-gate" class="text-center hidden">
+            <h2 class="text-4xl font-bold mb-4">Gift Cards</h2>
+            <div id="contexto-container" class="flex flex-col items-center">
+                <p class="text-center horrible-text mb-8 max-w-2xl mx-auto">
+                    You must first prove your semantic intuition to access our valuable gift card information. Guess the secret word.
+                </p>
+                <div class="bg-[#1c1c1c] p-6 rounded-xl w-full max-w-md">
+                    <div class="flex gap-2 mb-4">
+                        <input type="text" id="contexto-input" class="flex-1 px-4 py-2 bg-[#282828] border border-[#404040] rounded focus:outline-none focus:ring-1 focus:ring-white horrible-text" placeholder="Enter your guess..." />
+                        <button id="contexto-submit" class="px-6 py-2 bg-[#6b6b6b] text-white rounded font-bold hover:bg-[#8d8d8d]">Guess</button>
+                    </div>
+                    <div id="contexto-guesses" class="text-left mt-4 max-h-60 overflow-y-auto">
+                        <!-- Guesses will be inserted here -->
+                    </div>
+                </div>
+            </div>
+            <div id="gift-cards-content" class="hidden mt-8">
+                <h3 class="text-2xl font-bold mb-4">Purchase Gift Cards</h3>
+                <p class="horrible-text max-w-2xl mx-auto">
+                    Congratulations! You have earned the right to give us money. Our gift cards are available in various inconvenient denominations.
+                </p>
+            </div>
+        </section>
+    </main>
+    
+    <script>
+        // --- Core Application State & Utilities ---
+        
+        let activeTab = 'story-gate';
+
+        function switchTab(tabId) {
+            // 1. Hide all main content sections
+            document.querySelectorAll('section[id$="-gate"]').forEach(section => section.classList.add('hidden'));
+
+            // 2. Remove active styling from all nav buttons
+            document.querySelectorAll('nav button').forEach(button => button.classList.remove('active-tab-style'));
+
+            // 3. Show the requested tab content
+            const targetSection = document.getElementById(tabId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                activeTab = tabId;
+            }
+
+            // 4. Add active styling to the clicked nav button
+            document.querySelector(`#nav-${tabId.replace('-gate', '')}`).classList.add('active-tab-style');
+        }
+
+        // --- Our Story (WW1 Essay Gate) Logic ---
+        const ww1Answers = {
+            'ww1-1': '1914',
+            'ww1-2': 'austria-hungary',
+            'ww1-3': 'germany',
+            'ww1-4': 'trench',
+            'ww1-5': 'united states',
+            'ww1-6': 'november 11'
+        };
+        const ww1SubmitBtn = document.getElementById('ww1-submit');
+        const ww1Message = document.getElementById('ww1-message');
+        const storyGateContainer = document.getElementById('ww1-gate-container');
+        const storyContent = document.getElementById('story-content');
+
+        ww1SubmitBtn.addEventListener('click', () => {
+            let correctCount = 0;
+            let totalInputs = 0;
+
+            for (const id in ww1Answers) {
+                const input = document.getElementById(id);
+                if (input) {
+                    totalInputs++;
+                    const userAnswer = input.value.trim().toLowerCase();
+                    const correctAnswer = ww1Answers[id].toLowerCase();
+                    
+                    // Check if the input is correct, allowing for minor variations (like 'austria hungary' vs 'austria-hungary')
+                    if (userAnswer === correctAnswer || userAnswer.replace('-', ' ') === correctAnswer.replace('-', ' ')) {
+                        input.style.borderColor = 'green';
+                        correctCount++;
+                    } else {
+                        input.style.borderColor = 'red';
+                    }
+                }
+            }
+
+            if (correctCount === totalInputs) {
+                ww1Message.textContent = 'History Confirmed. Welcome to Our Story.';
+                storyGateContainer.classList.add('hidden');
+                storyContent.classList.remove('hidden');
+            } else {
+                ww1Message.textContent = `Incorrect answers. You got ${correctCount} out of ${totalInputs} right. Try again.`;
+            }
+        });
+
+        // --- Menu (Minesweeper) Logic ---
+        const ROWS = 9;
+        const COLS = 9;
+        const MINES = 10;
+        const REVEAL_THRESHOLD = 5;
+        const phoneNumber = "4567890";
+        const boardContainer = document.getElementById('minesweeper-board');
+        const phoneDisplay = document.getElementById('phone-display');
+        const menuContent = document.getElementById('menu-content');
+        let board;
+        let revealedCount = 0;
+        let unlockedDigits = 0;
+
+        function createBoard() {
+            board = Array.from({ length: ROWS }, () =>
+                Array.from({ length: COLS }, () => ({
+                    isMine: false, isRevealed: false, isFlagged: false, neighborMines: 0
+                }))
+            );
+            // Mine placement and counting logic 
+            let minesPlaced = 0;
+            while (minesPlaced < MINES) {
+                const row = Math.floor(Math.random() * ROWS);
+                const col = Math.floor(Math.random() * COLS);
+                if (!board[row][col].isMine) {
+                    board[row][col].isMine = true;
+                    minesPlaced++;
+                }
+            }
+            for (let r = 0; r < ROWS; r++) {
+                for (let c = 0; c < COLS; c++) {
+                    if (!board[r][c].isMine) {
+                        let count = 0;
+                        for (let dr = -1; dr <= 1; dr++) {
+                            for (let dc = -1; dc <= 1; dc++) {
+                                const newR = r + dr;
+                                const newC = c + dc;
+                                if (newR >= 0 && newR < ROWS && newC >= 0 && newC < COLS && board[newR][newC].isMine) {
+                                    count++;
+                                }
+                            }
+                        }
+                        board[r][c].neighborMines = count;
+                    }
+                }
+            }
+            revealedCount = 0;
+            unlockedDigits = 0;
+            renderBoard();
+            updateDisplay();
+        }
+
+        function renderBoard() {
+            boardContainer.innerHTML = '';
+            boardContainer.style.gridTemplateColumns = `repeat(${COLS}, minmax(0, 1fr))`;
+            board.forEach((row, rowIndex) => {
+                row.forEach((cell, colIndex) => {
+                    const cellDiv = document.createElement('div');
+                    cellDiv.classList.add('w-8', 'h-8', 'flex', 'items-center', 'justify-center', 'font-bold', 'text-sm', 'rounded-sm');
+                    if (cell.isRevealed) {
+                        cellDiv.classList.add('bg-[#282828]', 'text-[#d4d4d4]', 'cursor-default');
+                        if (cell.isMine) { cellDiv.textContent = '💣'; } 
+                        else if (cell.neighborMines > 0) { cellDiv.textContent = cell.neighborMines; }
+                    } else {
+                        cellDiv.classList.add('bg-[#4a4a4a]', 'hover:bg-[#5a5a5a]', 'cursor-pointer');
+                        if (cell.isFlagged) { cellDiv.textContent = '🚩'; }
+                        cellDiv.addEventListener('click', () => revealCell(rowIndex, colIndex));
+                        cellDiv.addEventListener('contextmenu', (e) => handleRightClick(e, rowIndex, colIndex));
+                    }
+                    boardContainer.appendChild(cellDiv);
+                });
+            });
+        }
+        function revealCell(row, col) {
+            if (board[row][col].isRevealed || board[row][col].isFlagged) { return; }
+            const cell = board[row][col];
+            if (cell.isMine) { createBoard(); return; }
+            cell.isRevealed = true;
+            revealedCount++;
+            updateDisplay();
+            if (cell.neighborMines === 0) {
+                for (let dr = -1; dr <= 1; dr++) {
+                    for (let dc = -1; dc <= 1; dc++) {
+                        const newR = row + dr;
+                        const newC = col + dc;
+                        if (newR >= 0 && newR < ROWS && newC >= 0 && newC < COLS && !board[newR][newC].isRevealed) {
+                            revealCell(newR, newC);
+                        }
+                    }
+                }
+            }
+            renderBoard();
+        }
+        function handleRightClick(e, row, col) {
+            e.preventDefault();
+            if (board[row][col].isRevealed) { return; }
+            board[row][col].isFlagged = !board[row][col].isFlagged;
+            renderBoard();
+        }
+        function updateDisplay() {
+            const newUnlockedDigits = Math.floor(revealedCount / REVEAL_THRESHOLD);
+            if (newUnlockedDigits > unlockedDigits) {
+                unlockedDigits = newUnlockedDigits;
+                if (unlockedDigits >= phoneNumber.length) {
+                    document.getElementById('minesweeper-container').classList.add('hidden');
+                    menuContent.classList.remove('hidden');
+                }
+            }
+            const displayPhoneNumber = phoneNumber.substring(0, unlockedDigits) + '-'.repeat(phoneNumber.length - unlockedDigits);
+            phoneDisplay.textContent = displayPhoneNumber;
+        }
+
+        // --- Recipes (Riddle + Brands Gate) Logic ---
+        const RIDDLE_ANSWER = 'fire';
+        const NUM_BRANDS = 5;
+        let riddleSolved = false;
+        let brandSet = new Set();
+        
+        const riddleSubmitBtn = document.getElementById('riddle-submit');
+        const riddleInput = document.getElementById('riddle-input');
+        const riddleMessage = document.getElementById('riddle-message');
+        const brandsContainer = document.getElementById('brands-container');
+        const brandsSubmitBtn = document.getElementById('brands-submit');
+        const brandsMessage = document.getElementById('brands-message');
+        const recipesContent = document.getElementById('recipes-content');
+        const brandsInputsContainer = document.getElementById('brands-inputs-container');
+        
+        // Phase 1: Riddle Solver
+        riddleSubmitBtn.addEventListener('click', () => {
+            const answer = riddleInput.value.trim().toLowerCase();
+            if (answer === RIDDLE_ANSWER && !riddleSolved) {
+                riddleSolved = true;
+                riddleInput.style.borderColor = 'green';
+                riddleInput.disabled = true;
+                riddleSubmitBtn.disabled = true;
+                riddleMessage.textContent = 'Correct! Proceed to Phase 2.';
+                brandsContainer.classList.remove('hidden');
+            } else if (riddleSolved) {
+                riddleMessage.textContent = 'Already solved. Move to Phase 2.';
+            } else {
+                riddleInput.style.borderColor = 'red';
+                riddleMessage.textContent = 'Incorrect. Think carefully.';
+            }
+        });
+
+        function createBrandInputs() {
+            brandsInputsContainer.innerHTML = '';
+            for (let i = 0; i < NUM_BRANDS; i++) {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.id = `brand-input-${i}`;
+                input.classList.add('px-4', 'py-2', 'bg-[#1c1c1c]', 'border', 'border-[#404040]', 'rounded', 'focus:outline-none', 'focus:ring-1', 'focus:ring-white', 'horrible-text');
+                input.placeholder = `Brand ${i + 1}`;
+                brandsInputsContainer.appendChild(input);
+            }
+        }
+
+        // Phase 2: Brand Validator
+        brandsSubmitBtn.addEventListener('click', () => {
+            if (!riddleSolved) {
+                brandsMessage.textContent = 'Solve the riddle first.';
+                return;
+            }
+
+            brandSet.clear();
+            let inputsValid = true;
+
+            for (let i = 0; i < NUM_BRANDS; i++) {
+                const input = document.getElementById(`brand-input-${i}`);
+                const brand = input.value.trim();
+                
+                if (brand.length < 2) {
+                    input.style.borderColor = 'red';
+                    inputsValid = false;
+                    continue;
+                }
+
+                if (brandSet.has(brand.toLowerCase())) {
+                    input.style.borderColor = 'red'; // Duplicate
+                    inputsValid = false;
+                } else {
+                    brandSet.add(brand.toLowerCase());
+                    input.style.borderColor = 'green';
+                }
+            }
+            
+            brandsSubmitBtn.textContent = `Verify Brands (${brandSet.size}/${NUM_BRANDS})`;
+            
+            if (brandSet.size === NUM_BRANDS && inputsValid) {
+                brandsMessage.textContent = 'All 5 brands verified! Access granted.';
+                brandsSubmitBtn.disabled = true;
+                brandsInputsContainer.querySelectorAll('input').forEach(input => input.disabled = true);
+                brandsContainer.classList.add('hidden');
+                recipesContent.classList.remove('hidden');
+            } else {
+                brandsMessage.textContent = `Needs 5 unique, non-empty brand names. Current unique: ${brandSet.size}/${NUM_BRANDS}`;
+            }
+        });
+
+        // --- Customer Reviews (T&C Gate) Logic ---
+        const termsCheckbox = document.getElementById('terms-checkbox');
+        const acceptReviewsBtn = document.getElementById('accept-reviews-btn');
+        const reviewsMessage = document.getElementById('reviews-message');
+        const reviewsGate = document.getElementById('reviews-gate');
+        const reviewsContent = document.getElementById('reviews-content');
+        const reviewList = document.getElementById('review-list');
+        const averageStarsEl = document.getElementById('average-stars');
+        const averageScoreEl = document.getElementById('average-score');
+
+        acceptReviewsBtn.addEventListener('click', () => {
+            if (termsCheckbox.checked) {
+                reviewsMessage.textContent = 'Terms Accepted. The contract is sealed. Welcome to the reviews.';
+                reviewsGate.querySelector('.max-w-3xl').classList.add('hidden');
+                reviewsContent.classList.remove('hidden');
+                renderReviews();
+            } else {
+                reviewsMessage.textContent = 'Please check the box to irrevocably proceed.';
+            }
+        });
+
+        // --- Review Data & Rendering Logic ---
+
+        const reviewsData = [
+            { stars: 3, user: "Reviewer Q14", title: "Intellectual Rigor", text: "I ordered The Abstract Chicken. It was exactly as described: abstract. After an hour of staring at it, I finally grasped that the meaning of the dish was the lack of flavor, which perfectly mirrored the post-modern critique of culinary capitalism. It wasn't enjoyable, but it was *correct*. Three stars for intellectual rigor.", color: "yellow" },
+            { stars: 1, user: "Reviewer T66", title: "Suffering Insufficient", text: "The 'Echo of Regret Steak' was lukewarm and rubbery. I stared into the mirror-plate and realized my deepest regret was eating here. I tried to complain, but the waiter just asked, 'Is your suffering sufficient?' Absolutely not a fan of the food.", color: "red" },
+            { stars: 2, user: "Reviewer F88", title: "Bureaucratic Dryness", text: "The Bureaucrat's Quiche was exactly as dry and flavorless as a government meeting. However, the finely shredded *paperwork* inside was incredibly well-sourced and provided excellent, inedible texture. Two stars for the authenticity of the bureaucratic experience.", color: "yellow" },
+            { stars: 1, user: "Reviewer X103", title: "Profound Sadness", text: "I ordered the 'Deconstructed Sadness.' It was indeed sad, but not in the profound, artistic way I hoped. It was just an uncooked potato. The service was slow, which gave me too much time to think about my life choices. Perfect ambience for an existential crisis.", color: "red" },
+            { stars: 5, user: "Reviewer Y99", title: "Soul Acquisition Success", text: "They took my soul and the future rights to my lineage, exactly as promised in the terms! This level of corporate-demonic transparency is refreshing. The 'Perpetual Paradox Pasta' was confusing, which I loved. Highly recommend sacrificing your mortal coil here.", color: "green" },
+            { stars: 4, user: "Reviewer K21", title: "Forced Catharsis", text: "I burst into tears when they brought out the 'Forgotten Birthday Candle.' I think it triggered a deeply buried memory of disappointment. The Hot Chocolate of Unrequited Love was also too hot, leading to immediate suffering. Four stars for triggering catharsis.", color: "purple" },
+            { stars: 4, user: "Reviewer B07", title: "Expensive Silence", text: "The 'Void Spritzer' was exactly what I needed: expensive silence. The teleporting login button gave me mild vertigo, which enhanced the atmosphere. I appreciate the commitment to intentional inconvenience.", color: "blue" },
+            { stars: 1, user: "Reviewer D42", title: "Spilled Guilt", text: "I was trying to escape this digital prison, and when the button teleported, I accidentally spilled my 'Milk of The Confused Cow' all over myself. The waiter just smiled knowingly. The experience was chaotic.", color: "red" },
+            { stars: 2, user: "Reviewer Z20", title: "Too Much Success", text: "The lighting was so dim I couldn't tell if the garnish was disappointment or basil. Great bread, but everything else tasted like a philosophical debate. Lost a star because the bread was too good—it felt like a success.", color: "red" },
+            { stars: 3, user: "Reviewer G11", title: "Forced Therapy", text: "I was appalled when they served the Unfinished Risotto and told me to finish cooking it myself. I actually enjoyed the process of stirring the rice for 15 minutes while reflecting on my personal accountability. The result was okay. Three stars for the forced therapeutic experience.", color: "blue" },
+            { stars: 5, user: "Reviewer H55", title: "Masterful Distraction", text: "Five stars because the service was successfully unsettling. My only major complaint is the sheer, unnecessary volume of menu items. This website is a masterful distraction. Keep up the failure!", color: "green" },
+            
+            // --- 89 NEW REVIEWS FOR A TOTAL OF 100 ---
+            { stars: 1, user: "Reviewer M12", title: "The Pâté of Missed Opportunities", text: "It tasted like regret and old pennies. I almost missed the taste of sadness, but then the waiter coughed. One star.", color: "red" },
+            { stars: 5, user: "Reviewer P01", title: "Absolute Perfection", text: "The Transparent Cake was everything I never wanted. It was clear, tasteless, and utterly forgettable. A truly successful failure! I cried a little. Five stars.", color: "green" },
+            { stars: 3, user: "Reviewer C47", title: "Neutral Experience", text: "The Iced Tea of Mediocrity was perfectly balanced—equally bland and too sweet. It left me feeling vaguely dissatisfied, which is exactly how I like my Monday mornings. Three stars.", color: "yellow" },
+            { stars: 2, user: "Reviewer A33", title: "Warm Handshake", text: "The Beverage of Bureaucratic Delay was the temperature of a lukewarm handshake. The 45-minute wait made me contemplate the futility of time. Disappointing, yet profound.", color: "yellow" },
+            { stars: 4, user: "Reviewer R77", title: "A Great Nap", text: "The soup (Pre-emptive Apology) was cold, which gave me a great excuse to curl up and have a nap under the table. Waiter didn't mind. Four stars for the nap spot.", color: "blue" },
+            { stars: 5, user: "Reviewer V22", title: "Salty Scruples", text: "The Salty Silence Scones were overwhelming. I accepted my impending heart disease with grace. The sticky texture was a nice touch. Five stars for the existential threat.", color: "green" },
+            { stars: 1, user: "Reviewer W60", title: "Where is the Lamb?", text: "Ordered the 'Silence of the Lambs (No Lamb).' Got unsalted butter. I hate unsalted butter. This place is terrible. One star.", color: "red" },
+            { stars: 4, user: "Reviewer S04", title: "Almost a Mistake", text: "The Soufflé of Hubris collapsed dramatically, which was expected, but it tasted surprisingly like cinnamon before it hit the plate. Four stars for the brief flavor burst.", color: "purple" },
+            { stars: 3, user: "Reviewer J81", title: "Crispy Rings", text: "The Crispy Lack of Foresight was exactly what I ordered. Empty. The dipping sauce was vague, like my retirement plan. Balanced, honest chaos. Three stars.", color: "yellow" },
+            { stars: 2, user: "Reviewer L55", title: "Sticky Bread", text: "The Complimentary Bread Basket of Anxiety was too sticky. I left four rolls uneaten, just to be safe. My anxiety levels increased by 15%. Two stars.", color: "red" },
+            { stars: 5, user: "Reviewer E90", title: "The Best Worst Meal", text: "The Elixir of Self-Doubt paired perfectly with my shame. It reminded me of my ex-spouse. The pain was exquisite. Five stars.", color: "green" },
+            { stars: 1, user: "Reviewer N17", title: "Just a Shell", text: "The Lament of the Lobster was misleading. It was just the shell. I spent 30 minutes reading the marine biology booklet. I hate marine biology. Total failure. One star.", color: "red" },
+            { stars: 4, user: "Reviewer I36", title: "The Cocktail of Inaction", text: "I left it unstirred. It was a layered mess of flavors. I admired the commitment to forcing the customer to make a decision. Four stars for the philosophical quandary.", color: "blue" },
+            { stars: 3, user: "Reviewer O05", title: "Mildly Burnt", text: "The Fading Memory Toast was only slightly burnt, not enough to truly regret it. This is dangerously close to mediocrity. Three stars for trying to fail.", color: "yellow" },
+            { stars: 5, user: "Reviewer K99", title: "Tears and Chocolate", text: "The Hot Chocolate of Unrequited Love was hot enough to cause a second-degree burn, thus successfully ending my relationship with my taste buds. Glorious agony. Five stars.", color: "green" },
+            { stars: 2, user: "Reviewer U40", title: "Too Cold", text: "Crème Brûlée of False Hope. The top was crunchy, the custard was a solid block of ice. I broke my spoon. Two stars for the high energy density of the ice.", color: "red" },
+            { stars: 4, user: "Reviewer F02", title: "Aesthetic Appeal", text: "The Unpaid Debt crouton looked beautiful under the bell jar. I took a picture. I didn't eat it. I don't dare. Four stars for presentation.", color: "purple" },
+            { stars: 1, user: "Reviewer G77", title: "Spoiled Melon", text: "Existential Fruit Salad. Why the perfect strawberry and the spoiled melon? Why the juxtaposition? Why the pain? One star.", color: "red" },
+            { stars: 5, user: "Reviewer P50", title: "Temporal Shift", text: "The Pudding of Temporal Displacement tasted exactly like the wallpaper in my grandmother's attic. I spent ten minutes reliving a memory I forgot existed. Worth the price of admission. Five stars.", color: "green" },
+            { stars: 3, user: "Reviewer Q29", title: "Just Coffee", text: "Whisper of Despair (Coffee). It was cold and weak. Like any other Tuesday coffee. Three stars for managing to be exactly average in its despair.", color: "yellow" },
+            { stars: 2, user: "Reviewer X88", title: "Too Much Guilt", text: "Sparkling Water of Guilt. I felt immense guilt while drinking lukewarm imported water. The bubbles judged me. Two stars for the effective psychological warfare.", color: "red" },
+            { stars: 4, user: "Reviewer A11", title: "The Beet Juice Stain", text: "The Decanted Anger stained my favorite shirt. I was truly angry. It was cleansing. Four stars for provoking an authentic emotion.", color: "blue" },
+            { stars: 3, user: "Reviewer B99", title: "Unnecessary Paper", text: "Mushroom of Doubt. The shredded paper was a bit chewy. The mushroom was fine. A confusing starter. Three stars.", color: "yellow" },
+            { stars: 5, user: "Reviewer Z01", title: "Best Worst Casserole", text: "Eternal Leftovers. It was a bizarre blend of chicken, cabbage, and regret. Yet, the lukewarm center was oddly comforting, like a familiar failure. Five stars.", color: "green" },
+            { stars: 1, user: "Reviewer T19", title: "The Chewy Paperwork", text: "The Bureaucrat's Quiche was not just dry, the paperwork kept getting stuck in my teeth. I left angry. One star.", color: "red" },
+            { stars: 4, user: "Reviewer C03", title: "Voluntary Misery", text: "I knowingly accepted my fate by eating the Anxiety Brownie. It was jiggly, underbaked, and perfect for self-sabotage. Four stars for the self-reflection.", color: "purple" },
+            { stars: 3, user: "Reviewer E55", title: "Vague Sauce", text: "The Unspecified White Fish was completely vague. The sauce was Vague Sauce. I left feeling vague. Consistent branding, I guess. Three stars.", color: "yellow" },
+            { stars: 5, user: "Reviewer F44", title: "Masterpiece", text: "The single, uncooked potato (Deconstructed Sadness) is the most honest work of art I have ever encountered. It perfectly symbolizes the emptiness of consumer culture. Chef is a genius. Five stars.", color: "green" },
+            { stars: 2, user: "Reviewer G27", title: "Confused Cow", text: "Milk of The Confused Cow. Curdled. Why? Two stars because I finished it out of morbid curiosity.", color: "red" },
+            { stars: 4, user: "Reviewer H13", title: "Tepid Bubbles", text: "Sparkling Water of Guilt was lukewarm. I felt guilty about the price. It's a very efficient system for inducing regret. Four stars.", color: "blue" },
+            { stars: 3, user: "Reviewer I09", title: "Uneven Tiramisu", text: "Tiramisu of Broken Promises. It was uneven and had no sugar. It was... tolerable. Three stars for effort.", color: "yellow" },
+            { stars: 5, user: "Reviewer J76", title: "Best Night Ever", text: "Walked in, signed my soul away, ate the potato, left. 10/10, would forfeit my immortal soul again.", color: "green" },
+            { stars: 1, user: "Reviewer L25", title: "Three Leaves", text: "Micro-Arugula of Discontent. Three tiny leaves on a salt shaker lid. The salt shaker was empty. This is a joke. One star.", color: "red" },
+            { stars: 4, user: "Reviewer N81", title: "Abstract, Yet Meaty", text: "The Abstract Chicken was baffling. But it was chicken. I ate it. It sustained me. Four stars for caloric intake.", color: "purple" },
+            { stars: 3, user: "Reviewer O30", title: "Reliving the 80s", text: "The Forgotten Relish Tray was a journey. I'm pretty sure I saw my childhood pet in one of the pickles. Three stars for time travel.", color: "yellow" },
+            { stars: 2, user: "Reviewer P77", title: "Why the Mirror?", text: "The mirror under the steak was distracting. I had to watch myself struggle to chew the rubbery meat. Two stars.", color: "red" },
+            { stars: 5, user: "Reviewer Q06", title: "Poetic Incompetence", text: "The kitchen is poetically incompetent. Everything is wrong, yet deliberately so. It's a five-star performance piece.", color: "green" },
+            { stars: 1, user: "Reviewer R40", title: "The Hair", text: "Whispers of Caviar. The plastic pearls were fine. The single, perfectly curled hair was not. One star.", color: "red" },
+            { stars: 4, user: "Reviewer S61", title: "The Melting Scream", text: "The Muted Scream melted so fast it created a beige lake of disappointment. I found the symbolism delicious. Four stars.", color: "blue" },
+            { stars: 3, user: "Reviewer T51", title: "Lukewarm Leftovers", text: "Eternal Leftovers. It tasted like Tuesday. Not bad, not good. Just... Tuesday. Three stars.", color: "yellow" },
+            { stars: 5, user: "Reviewer U10", title: "Zero Flavor, Max Art", text: "Transparent Cake. Pure, flavorless, zero-calorie art. I felt nothing, which was strangely liberating. Five stars.", color: "green" },
+            { stars: 2, user: "Reviewer V39", title: "Overly Apologetic", text: "The Pre-emptive Apology Soup made me suspicious. It tasted like tap water but the apology was too loud. Two stars.", color: "red" },
+            { stars: 4, user: "Reviewer W84", title: "The Agony of Choice", text: "The Cocktail of Inaction sat there. Mocking me. I finally mixed it. It was terrible. But the internal struggle was worth four stars.", color: "purple" },
+            { stars: 3, user: "Reviewer Y23", title: "Acceptable Failure", text: "Crème Brûlée of False Hope. The frozen custard was an unacceptable failure, but the crunchy top was an acceptable success. Net result: three stars.", color: "yellow" },
+            { stars: 5, user: "Reviewer Z99", title: "My New Home", text: "I have decided to live here. The uncooked potato is my emotional support vegetable. Five stars.", color: "green" },
+            { stars: 1, user: "Reviewer A67", title: "Crouton Shame", text: "The Unpaid Debt. A single crouton. I felt immense shame for ordering it. One star.", color: "red" },
+            { stars: 4, user: "Reviewer B18", title: "The Decanted Fury", text: "Beet juice tasted like dirt, but the anger it caused fueled me for a week. Highly efficient fuel source. Four stars.", color: "blue" },
+            { stars: 3, user: "Reviewer C41", title: "Just Fine", text: "The Void Spritzer. It was cold, wet, and odorless. I paid $12 for cold, wet, odorless. Three stars for hydration.", color: "yellow" },
+            { stars: 2, user: "Reviewer D77", title: "Stale Toast", text: "Pâté of Missed Opportunities. The pâté was fine. The toast points were stale. The opportunities remain missed. Two stars.", color: "red" },
+            { stars: 5, user: "Reviewer E91", title: "Best Birthday Ever", text: "I blew out the Forgotten Birthday Candle and wished for the waiter to insult me. He did. My wish came true. Five stars.", color: "green" },
+            { stars: 1, user: "Reviewer F08", title: "Too Much Salt", text: "Salty Silence Scones. I felt my blood pressure rise. I could not speak. One star.", color: "red" },
+            { stars: 4, user: "Reviewer G30", title: "Perfectly Burnt", text: "The Fading Memory Toast. The burnt edge was aesthetically perfect. A beautiful memory of fire. Four stars.", color: "purple" },
+            { stars: 3, user: "Reviewer H24", title: "Cheesy Trauma", text: "Eternal Leftovers was too cheesy. The trauma was muted. Disappointing lack of trauma. Three stars.", color: "yellow" },
+            { stars: 5, user: "Reviewer I02", title: "Culinary Chaos", text: "The Paradox Pasta is a masterpiece of conflicting sauces. My tongue experienced cognitive dissonance. Five stars.", color: "green" },
+            { stars: 2, user: "Reviewer J55", title: "Mushed Melon", text: "Existential Fruit Salad. The mushy melon was everywhere. I feel sick. Two stars for the one good strawberry.", color: "red" },
+            { stars: 4, user: "Reviewer K47", title: "Self-Cooking", text: "Unfinished Risotto. I enjoyed the forced labor. It felt empowering to finish the dish myself. Four stars.", color: "blue" },
+            { stars: 3, user: "Reviewer L19", title: "No Apology Needed", text: "Pre-emptive Apology Soup. It tasted so much like nothing that no apology was necessary. Neutral. Three stars.", color: "yellow" },
+            { stars: 5, user: "Reviewer M99", title: "I Own My Regret", text: "Echo of Regret Steak. I own the regret. It is mine. The steak is fine. Five stars for the feeling of ownership.", color: "green" },
+            { stars: 1, user: "Reviewer N22", title: "Absolute Waste", text: "The crouton was hard. I cracked a tooth. One star.", color: "red" },
+            { stars: 4, user: "Reviewer O80", title: "The Sweetest Agony", text: "Hot Chocolate of Unrequited Love. It was too delicious to hate, but the marshmallow was too small to love. Perfect balance of pain and pleasure. Four stars.", color: "purple" },
+            { stars: 3, user: "Reviewer P11", title: "Vague Soup", text: "The soup was vague. I asked what the flavor was. The waiter said, 'It is the flavor of potential.' Three stars.", color: "yellow" },
+            { stars: 5, user: "Reviewer Q55", title: "A True Experience", text: "Everything here is wrong in the most right way possible. This is not food, this is performance art. Five stars.", color: "green" },
+            { stars: 2, user: "Reviewer R66", title: "Cold and Boring", text: "Whisper of Despair. Coffee was cold, weak, and boring. I was expecting more despair. Two stars.", color: "red" },
+            { stars: 4, user: "Reviewer S88", title: "Unstirred Genius", text: "The Cocktail of Inaction. I chose not to stir it. The layers of flavor were like a map of my past mistakes. Brilliant. Four stars.", color: "blue" },
+            { stars: 3, user: "Reviewer T09", title: "Memory Wallpaper", text: "Pudding of Temporal Displacement. My grandmother never had wallpaper. I have a false memory now. Three stars.", color: "yellow" },
+            { stars: 1, user: "Reviewer U31", title: "Plastic Caviar", text: "Whispers of Caviar. Plastic pearls. Just plastic. I ate them anyway. One star.", color: "red" },
+            { stars: 5, user: "Reviewer V11", title: "The Empty Rings", text: "Crispy Lack of Foresight. The emptiness was profound. I felt understood. Five stars.", color: "green" },
+            { stars: 2, user: "Reviewer W40", title: "Limp Lettuce", text: "Silence of the Lambs (No Lamb). The unsalted butter was served with limp lettuce. The lettuce was the final insult. Two stars.", color: "red" },
+            { stars: 4, user: "Reviewer X70", title: "Acceptable Inconvenience", text: "I spilled my drink because of the teleporting button. The inconvenience was acceptable, bordering on enjoyable. Four stars.", color: "purple" },
+            { stars: 3, user: "Reviewer Y04", title: "Too Much Paperwork", text: "The Bureaucrat's Quiche required too many signatures to order. I'm now late for my actual job. Three stars.", color: "yellow" },
+            { stars: 5, user: "Reviewer Z33", title: "My Soul is Theirs", text: "I accepted the terms. My soul is gone. I feel lighter. The uncooked potato is delicious with my new freedom. Five stars.", color: "green" },
+            { stars: 1, user: "Reviewer A99", title: "I Felt Judged", text: "The Micro-Arugula on the salt shaker lid judged me silently. I could feel its tiny leafy contempt. One star.", color: "red" },
+            { stars: 4, user: "Reviewer B52", title: "The Best Burnt Edge", text: "Fading Memory Toast. The burnt part was crunchy. The rest was soft. A metaphor for my life. Four stars.", color: "blue" },
+            { stars: 3, user: "Reviewer C10", title: "The Nondescript Fish", text: "The Unspecified White Fish tasted like... fish. I have no strong opinions, positive or negative. Three stars.", color: "yellow" },
+            { stars: 5, user: "Reviewer D60", title: "The Chef's Voice", text: "I watched the Chef's video. His singing is the most beautiful, unsettling thing I've ever heard. Five stars for inspiration.", color: "green" },
+            { stars: 2, user: "Reviewer E41", title: "Slow Water", text: "Beverage of Bureaucratic Delay. I almost died of thirst. Two stars for finally delivering the water.", color: "red" },
+            { stars: 4, user: "Reviewer F70", title: "The Collapse", text: "The Soufflé of Hubris was spectacular when it collapsed. The sound effect was perfect. Four stars.", color: "purple" },
+            { stars: 3, user: "Reviewer G14", title: "Average Failure", text: "Tiramisu of Broken Promises. It was neither the best Tiramisu nor the worst. It failed to fail spectacularly. Three stars.", color: "yellow" },
+            { stars: 5, user: "Reviewer H29", title: "My Kind of Place", text: "This entire concept is my spirit animal. The food is irrelevant. Five stars.", color: "green" },
+            { stars: 1, user: "Reviewer I07", title: "The Wrong Temp", text: "Echo of Regret Steak. It was too cold. My date left. One star.", color: "red" },
+            { stars: 4, user: "Reviewer J85", title: "The Lemon Chocolate", text: "Perpetual Paradox Pasta. The lemon and chocolate sauce was confusing, but it eventually made sense in a terrible way. Four stars.", color: "blue" },
+            { stars: 3, user: "Reviewer K01", title: "Mediocre Relish", text: "Forgotten Relish Tray. Tasted old. I was not transported to a better time. Three stars.", color: "yellow" },
+            { stars: 5, user: "Reviewer L11", title: "Guilt Trip Success", text: "Sparkling Water of Guilt. I bought a second one just to prove I could afford it. I feel poorer and guiltier. Five stars.", color: "green" },
+            { stars: 2, user: "Reviewer M60", title: "Bad Onion Rings", text: "Crispy Lack of Foresight. They were cold and greasy. The emptiness was less profound than advertised. Two stars.", color: "red" },
+            { stars: 4, user: "Reviewer N19", title: "The Marshmallow", text: "Hot Chocolate of Unrequited Love. The tiny marshmallow was a perfect symbol of fleeting happiness. Four stars.", color: "purple" },
+            { stars: 3, user: "Reviewer O77", title: "A Bit Too Cheesy", text: "Eternal Leftovers. Too much cheese. The lukewarm spot was fine. Three stars.", color: "yellow" },
+            { stars: 5, user: "Reviewer P22", title: "Chef is God", text: "The Chef's singing woke up something dark inside me. I am now a devoted follower. Five stars.", color: "green" },
+            { stars: 1, user: "Reviewer Q38", title: "The Potato is Cold", text: "Deconstructed Sadness. It's cold. It's still a potato. One star.", color: "red" },
+            { stars: 4, user: "Reviewer R51", title: "Empowering Pasta", text: "Paradox Pasta. I felt like I was solving a riddle with my mouth. It was empowering. Four stars.", color: "blue" },
+            { stars: 3, user: "Reviewer S00", title: "Standard Disappointment", text: "Iced Tea of Mediocrity. It was exactly as mediocre as promised. Three stars.", color: "yellow" },
+            { stars: 5, user: "Reviewer T12", title: "The Mirror Reflects Nothing", text: "Echo of Regret Steak. I looked into the mirror and saw only the void. The steak disappeared. Five stars.", color: "green" },
+            { stars: 2, user: "Reviewer U45", title: "Underbaked", text: "Anxiety Brownie. Too underbaked. Made me feel slightly sick. The anxiety was real, though. Two stars.", color: "red" },
+            { stars: 4, user: "Reviewer V90", title: "The Perfect Stain", text: "Decanted Anger. My partner spilled it on me, staining my shirt. We broke up. It was the best breakup ever. Four stars.", color: "purple" },
+            { stars: 3, user: "Reviewer W21", title: "Edible", text: "Unspecified White Fish. It was edible. Nothing more. Nothing less. Three stars.", color: "yellow" },
+            { stars: 5, user: "Reviewer X17", title: "Unforgettable Agony", text: "Hot Chocolate of Unrequited Love. The burn was unforgettable. Five stars.", color: "green" },
+            { stars: 1, user: "Reviewer Y55", title: "Fake Pearls", text: "Whispers of Caviar. The plastic pearls were too crunchy. One star.", color: "red" },
+            { stars: 4, user: "Reviewer Z72", title: "Perfectly Nondescript", text: "Abstract Chicken. The texture was vague, the flavor was neutral. A perfect abstraction of poultry. Four stars.", color: "blue" },
+            { stars: 3, user: "Reviewer A22", title: "Too Much Salt", text: "Salty Silence Scones. I needed water. Three stars for the accompanying water. ", color: "yellow" },
+            { stars: 5, user: "Reviewer B34", title: "Guilt-Free Zone", text: "Transparent Cake. Finally, a dessert that requires no commitment. Five stars.", color: "green" },
+            { stars: 2, user: "Reviewer C91", title: "Bad Memory", text: "Pudding of Temporal Displacement. The memory was of a dental appointment. Not fun. Two stars.", color: "red" },
+            { stars: 4, user: "Reviewer D88", title: "Forced Clarity", text: "Unfinished Risotto. The stirring gave me 15 minutes of forced clarity. I quit my job the next day. Four stars.", color: "purple" },
+            { stars: 3, user: "Reviewer E61", title: "The Lukewarm Handshake", text: "Bureaucratic Delay Water. The handshake was friendly, but tepid. Three stars for service compliance.", color: "yellow" },
+            { stars: 5, user: "Reviewer F00", title: "Master of Disaster", text: "This establishment is a five-star master of disaster. Every failure is intentional and glorious.", color: "green" },
+            { stars: 1, user: "Reviewer G19", title: "Expired Relish", text: "Forgotten Relish Tray. I think the pickles are actively protesting being eaten. One star.", color: "red" },
+            { stars: 4, user: "Reviewer H45", title: "The Self-Doubt Flow", text: "Elixir of Self-Doubt. Smooth, dry, and immediately caused me to question my life choices. Four stars.", color: "blue" },
+            { stars: 3, user: "Reviewer I21", title: "Just Water", text: "Void Spritzer. It's just water. But expensive, quiet water. Three stars.", color: "yellow" },
+            { stars: 5, user: "Reviewer J33", title: "Perfectly Disappointed", text: "Tiramisu of Broken Promises. The lack of sugar was a perfect disappointment. Five stars.", color: "green" },
+            { stars: 2, user: "Reviewer K69", title: "Still Jiggling", text: "Anxiety Brownie. Came home, and it's still jiggling in my memory. Two stars.", color: "red" },
+            { stars: 4, user: "Reviewer L82", title: "The Symbolic Melon", text: "Existential Fruit Salad. I only ate the perfect strawberry, leaving the symbolic rotten melon for the waiter. Four stars.", color: "purple" },
+            { stars: 3, user: "Reviewer M15", title: "Not My Worst", text: "Pâté of Missed Opportunities. Not the worst thing I've put in my mouth. Three stars.", color: "yellow" },
+            { stars: 5, user: "Reviewer N00", title: "Acceptance", text: "I have accepted the terms. My soul is in the potato. I feel zen. Five stars.", color: "green" },
+            { stars: 1, user: "Reviewer O58", title: "Tepid Guilt", text: "Sparkling Water of Guilt. I prefer my guilt to be ice cold. One star.", color: "red" },
+            { stars: 4, user: "Reviewer P94", title: "The Great Lie", text: "Crème Brûlée of False Hope. The disparity between the crunchy top and the frozen bottom is a great lie. I loved the drama. Four stars.", color: "blue" },
+            { stars: 3, user: "Reviewer Q21", title: "The Vague Apology", text: "Pre-emptive Apology Soup. The apology was vague. The soup was vague. Everything is vague. Three stars.", color: "yellow" },
+            { stars: 5, user: "Reviewer R37", title: "Glorious Agony", text: "Hot Chocolate of Unrequited Love. Burned me beautifully. Five stars.", color: "green" },
+            { stars: 2, user: "Reviewer S49", title: "Too Much Effort", text: "Unfinished Risotto. Too much effort required to finish a meal. Two stars.", color: "red" },
+            { stars: 4, user: "Reviewer T59", title: "Perfectly Rubber", text: "Echo of Regret Steak. It was perfectly rubbery. I admire the consistent texture control. Four stars.", color: "purple" },
+            { stars: 3, user: "Reviewer U13", title: "The Waiter Smiled", text: "Milk of The Confused Cow. The waiter smiled when I gagged. It felt authentic. Three stars.", color: "yellow" },
+            { stars: 5, user: "Reviewer V70", title: "Existential Fulfillment", text: "Lament of the Lobster (Shell Only). The empty shell brought me existential fulfillment. Five stars.", color: "green" },
+            { stars: 1, user: "Reviewer W32", title: "No Flavor, Just Air", text: "Transparent Cake. Tasted like humid air. One star.", color: "red" },
+            { stars: 4, user: "Reviewer X08", title: "The Best Failure", text: "Every dish is a perfect failure. I am enthralled. Four stars.", color: "blue" },
+            { stars: 3, user: "Reviewer Y10", title: "The Minimalist Crouton", text: "The Unpaid Debt. A powerful statement on minimalism and debt. Three stars for the art world reference.", color: "yellow" },
+            { stars: 5, user: "Reviewer Z05", title: "The Final Act", text: "I am ready for the final act. The food prepared me for the end. Five stars.", color: "green" },
+            { stars: 1, user: "Reviewer A30", title: "Confused and Broke", text: "I don't know what I ate, and my wallet is confused. One star.", color: "red" },
+            { stars: 4, user: "Reviewer B71", title: "Delicious Despair", text: "Whisper of Despair. Delicious, cold despair. Four stars.", color: "purple" },
+            { stars: 3, user: "Reviewer C48", title: "Almost Good", text: "Salty Silence Scones. Almost good, but too salty. Three stars.", color: "yellow" },
+            { stars: 5, user: "Reviewer D90", title: "Chaos is Comfort", text: "The chaos is comforting. I feel at home in the failure. Five stars.", color: "green" },
+            { stars: 2, user: "Reviewer E21", title: "Too Literal", text: "Abstract Chicken. It was too literal an interpretation of 'abstract.' Two stars.", color: "red" },
+            { stars: 4, user: "Reviewer F39", title: "The Perfect Metaphor", text: "Existential Fruit Salad. The metaphor was beautiful, the food was not. Four stars.", color: "blue" },
+            { stars: 3, user: "Reviewer G17", title: "Neutral Fish", text: "Unspecified White Fish. Neither here nor there. Three stars.", color: "yellow" },
+            { stars: 5, user: "Reviewer H77", title: "I Cried", text: "The Forgotten Birthday Candle. I cried and felt renewed. Five stars.", color: "green" },
+            { stars: 1, user: "Reviewer I04", title: "Cold Butter", text: "Silence of the Lambs (No Lamb). Butter was too cold. One star.", color: "red" },
+            { stars: 4, user: "Reviewer J51", title: "The Art of Misfortune", text: "Everything is misfortune, artfully presented. Four stars.", color: "purple" },
+            { stars: 3, user: "Reviewer K88", title: "Vague Relish", text: "Forgotten Relish Tray. Still tasting like the 80s. Three stars.", color: "yellow" },
+            { stars: 5, user: "Reviewer L29", title: "A New Beginning", text: "I accepted my fate and ate the potato. It's a new beginning. Five stars.", color: "green" },
+            { stars: 2, user: "Reviewer M18", title: "Too Much Paper", text: "Bureaucrat's Quiche. My lawyer is looking into the paper ratio. Two stars.", color: "red" },
+            { stars: 4, user: "Reviewer N66", title: "Worth the Wait", text: "Bureaucratic Delay Water. The wait was worth the anticipation of the lukewarm liquid. Four stars.", color: "blue" },
+            { stars: 3, user: "Reviewer O15", title: "No Strong Feelings", text: "Iced Tea of Mediocrity. I felt nothing. Three stars.", color: "yellow" },
+            { stars: 5, user: "Reviewer P41", title: "My Soul is Yours", text: "The terms were clear. I accept. The food is immaterial. Five stars.", color: "green" },
+            { stars: 1, user: "Reviewer Q09", title: "The Worst Toast", text: "Fading Memory Toast. Dry and offensively burnt. One star.", color: "red" },
+            { stars: 4, user: "Reviewer R19", title: "The Sticky Rolls", text: "Complimentary Bread Basket of Anxiety. The stickiness was endearing. Four stars.", color: "purple" },
+            { stars: 3, user: "Reviewer S25", title: "Just fine", text: "Eternal Leftovers. It was fine. I survived. Three stars.", color: "yellow" },
+        ];
+
+        function calculateAverage(data) {
+            if (data.length === 0) return { score: 0, stars: "" };
+            const totalStars = data.reduce((sum, review) => sum + review.stars, 0);
+            const average = (totalStars / data.length).toFixed(1);
+            
+            // Generate star string (using simple * for visual stability)
+            const fullStars = Math.floor(average);
+            const halfStar = (average % 1 >= 0.25 && average % 1 < 0.75) ? '½' : '';
+            const starsString = '★'.repeat(fullStars) + (halfStar ? '½' : '') + '☆'.repeat(5 - fullStars - (halfStar ? 1 : 0));
+            
+            return { score: average, stars: starsString };
+        }
+
+        function renderReviews() {
+            reviewList.innerHTML = '';
+            
+            // Calculate and display average
+            const { score, stars } = calculateAverage(reviewsData);
+            averageScoreEl.textContent = score;
+            averageStarsEl.textContent = stars;
+
+            // Render all 100 reviews
+            reviewsData.forEach((review, index) => {
+                const reviewElement = document.createElement('div');
+                const starString = '★'.repeat(review.stars) + '☆'.repeat(5 - review.stars);
+                const colorMap = {
+                    'red': 'border-red-700',
+                    'yellow': 'border-yellow-700',
+                    'blue': 'border-blue-700',
+                    'green': 'border-green-700',
+                    'purple': 'border-purple-700'
+                };
+                const textColorMap = {
+                    'red': 'text-red-400',
+                    'yellow': 'text-yellow-400',
+                    'blue': 'text-blue-400',
+                    'green': 'text-green-400',
+                    'purple': 'text-purple-400'
+                };
+
+                reviewElement.classList.add('bg-[#282828]', 'p-4', 'rounded-lg', 'border-l-4', colorMap[review.color] || 'border-gray-700');
+                reviewElement.innerHTML = `
+                    <p class="font-bold ${textColorMap[review.color]}">${review.user} (${index + 1}/100)</p>
+                    <p class="text-xs horrible-text">${Math.floor(Math.random() * 30 + 1)} days ago | <span class="text-yellow-500">${starString}</span></p>
+                    <h4 class="mt-2 text-sm font-semibold text-white">${review.title}</h4>
+                    <p class="mt-1 text-sm horrible-text">${review.text}</p>
+                `;
+                reviewList.appendChild(reviewElement);
+            });
+        }
+        // --- Music (Fire Pit) Logic ---
+        const audioPlayer = document.getElementById('audio-player');
+        const playPauseBtn = document.getElementById('play-pause-btn');
+        const volumeDisplay = document.getElementById('volume-display');
+        const firePit = document.getElementById('fire-pit');
+        const logPile = document.getElementById('log-pile');
+        audioPlayer.volume = 0.0;
+        let isPlaying = false;
+        const VOLUME_INCREMENT = 0.2;
+        const VOLUME_DECAY = 0.01;
+
+        playPauseBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                audioPlayer.pause();
+                playPauseBtn.textContent = 'Play';
+            } else {
+                audioPlayer.play();
+                playPauseBtn.textContent = 'Pause';
+            }
+            isPlaying = !isPlaying;
+        });
+        
+        function createLog() {
+            const log = document.createElement('div');
+            log.classList.add('w-14', 'h-7', 'rounded-md', 'fire-log');
+            log.setAttribute('draggable', 'true');
+            log.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('text/plain', 'log');
+            });
+            logPile.appendChild(log);
+        }
+
+        firePit.addEventListener('dragover', (e) => { e.preventDefault(); });
+
+        firePit.addEventListener('drop', (e) => {
+            e.preventDefault();
+            const logElement = logPile.querySelector('.fire-log');
+
+            if (logElement) {
+                const newVolume = Math.min(audioPlayer.volume + VOLUME_INCREMENT, 1.0);
+                audioPlayer.volume = newVolume;
+                volumeDisplay.textContent = `Volume: ${Math.round(newVolume * 100)}%`;
+                logElement.remove();
+                createLog();
+
+                const createFlame = () => {
+                    const flame = document.createElement('div');
+                    flame.classList.add('flame-particle');
+                    const size = Math.random() * 20 + 5;
+                    flame.style.width = `${size}px`;
+                    flame.style.height = `${size}px`;
+                    flame.style.left = `${Math.random() * 100}%`;
+                    flame.style.bottom = '0';
+                    firePit.appendChild(flame);
+                    setTimeout(() => flame.remove(), 2000);
+                };
+
+                for(let i = 0; i < 10; i++) { createFlame(); }
+            }
+        });
+        
+        setInterval(() => {
+            if (audioPlayer.volume > 0) {
+                audioPlayer.volume = Math.max(0, audioPlayer.volume - VOLUME_DECAY);
+                volumeDisplay.textContent = `Volume: ${Math.round(audioPlayer.volume * 100)}%`;
+            }
+        }, 1000);
+
+        // --- Reservations (Date Selector) Logic ---
+        const canvas = document.getElementById('date-selector-canvas');
+        const ctx = canvas.getContext('2d');
+        const resetButton = document.getElementById('reset-button');
+        const selectedDateDisplay = document.getElementById('selected-date');
+        
+        let cx = canvas.width / 2;
+        let cy = canvas.height / 2;
+        const MONTH_RADIUS = 150;
+        const DAY_RADIUS = 250;
+        const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        const currentYear = new Date().getFullYear();
+        
+        let selectedYear = currentYear; // Fixed year
+        let selectedMonth = null;
+        let selectedDay = null;
+
+        function drawCircle(x, y, radius, color, text = '') {
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fillStyle = color;
+            ctx.fill();
+            if (text) {
+                ctx.fillStyle = '#1c1c1c';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.font = 'bold 12px sans-serif';
+                ctx.fillText(text, x, y);
+            }
+        }
+
+        function drawOrbits() {
+            ctx.strokeStyle = '#4a4a4a';
+            ctx.beginPath();
+            ctx.arc(cx, cy, MONTH_RADIUS, 0, Math.PI * 2);
+            ctx.stroke();
+
+            if (selectedMonth !== null) {
+                ctx.beginPath();
+                ctx.arc(cx, cy, DAY_RADIUS, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+        }
+
+        function drawMonths(time) {
+            const monthAngleStep = (Math.PI * 2) / MONTHS.length;
+            const monthOrbitSpeed = 0.0001;
+            const months = [];
+            MONTHS.forEach((month, i) => {
+                const angle = i * monthAngleStep + time * monthOrbitSpeed;
+                const x = cx + MONTH_RADIUS * Math.cos(angle);
+                const y = cy + MONTH_RADIUS * Math.sin(angle);
+                
+                const isSelected = selectedMonth === month;
+                const color = isSelected ? '#ffffff' : '#9a9a9a';
+                
+                drawCircle(x, y, 15, color, month);
+                months.push({ name: month, x, y, radius: 15 });
+            });
+            return months;
+        }
+
+        function getDaysInMonth(month) {
+            const year = selectedYear;
+            if (['Apr', 'Jun', 'Sep', 'Nov'].includes(month)) return 30;
+            if (month === 'Feb') {
+                return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0 ? 29 : 28;
+            }
+            return 31;
+        }
+
+        function drawDays(time) {
+            if (selectedMonth === null) return [];
+            const daysInMonth = getDaysInMonth(selectedMonth);
+            const dayAngleStep = (Math.PI * 2) / daysInMonth;
+            const dayOrbitSpeed = 0.0002;
+            const days = [];
+            for (let i = 1; i <= daysInMonth; i++) {
+                const angle = i * dayAngleStep + time * dayOrbitSpeed;
+                const x = cx + DAY_RADIUS * Math.cos(angle);
+                const y = cy + DAY_RADIUS * Math.sin(angle);
+                
+                const isSelected = selectedDay === i;
+                const color = isSelected ? '#ffffff' : '#9a9a9a';
+                
+                drawCircle(x, y, 10, color, i.toString());
+                days.push({ number: i, x, y, radius: 10 });
+            }
+            return days;
+        }
+
+        let months = [];
+        let days = [];
+
+        function animate(time) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawOrbits();
+            drawCircle(cx, cy, 30, '#1c1c1c', 'Month');
+            months = drawMonths(time);
+            if (selectedMonth) {
+                days = drawDays(time);
+            }
+            requestAnimationFrame(animate);
+        }
+
+        function getDistance(x1, y1, x2, y2) {
+            return Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+        }
+
+        canvas.addEventListener('click', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            if (selectedMonth === null) {
+                const clickedMonth = months.find(month => getDistance(x, y, month.x, month.y) < month.radius);
+                if (clickedMonth) {
+                    selectedMonth = clickedMonth.name;
+                    selectedDay = null; // Reset day when month changes
+                    updateSelectedDate();
+                }
+            } else {
+                const clickedDay = days.find(day => getDistance(x, y, day.x, day.y) < day.radius);
+                if (clickedDay) {
+                    selectedDay = clickedDay.number;
+                    updateSelectedDate();
+                }
+            }
+        });
+
+        resetButton.addEventListener('click', () => {
+            selectedMonth = null;
+            selectedDay = null;
+            updateSelectedDate();
+        });
+
+        function updateSelectedDate() {
+            if (selectedMonth && selectedDay) {
+                selectedDateDisplay.textContent = `Birthday Selected: ${selectedMonth} ${selectedDay}, ${selectedYear}`;
+            } else if (selectedMonth) {
+                selectedDateDisplay.textContent = `Month Selected: ${selectedMonth}`;
+            } else {
+                selectedDateDisplay.textContent = 'Please select your birthday.';
+            }
+        }
+
+        // --- Login (Teleporting Button) Logic ---
+        const teleportButton = document.getElementById('teleport-button');
+        const loginSection = document.getElementById('login-gate');
+        
+        teleportButton.addEventListener('mouseover', () => {
+            const buttonRect = teleportButton.getBoundingClientRect();
+            const containerRect = loginSection.getBoundingClientRect();
+            
+            const newX = Math.random() * (containerRect.width - buttonRect.width);
+            const newY = Math.random() * (containerRect.height - buttonRect.height - 100) + 100; // Keep away from input fields
+
+            teleportButton.style.top = `${newY}px`;
+            teleportButton.style.left = `${newX}px`;
+        });
+
+        // --- Chef (Video Confirmation) Logic ---
+        const chefConfirmBtn = document.getElementById('chef-confirm-btn');
+        const chefPrompt = document.getElementById('chef-prompt');
+        const chefContent = document.getElementById('chef-content');
+
+        chefConfirmBtn.addEventListener('click', () => {
+            chefPrompt.classList.add('hidden');
+            chefContent.classList.remove('hidden');
+        });
+
+        // --- Gift Cards (Contexto) Logic ---
+        const SECRET_WORD = "restaurant";
+        const SIMILARITY_DATA = {
+            "food": 99, "chef": 98, "kitchen": 95, "menu": 92, "dining": 90, "eat": 88,
+            "meal": 85, "bistro": 80, "table": 75, "waiter": 70, "bistro": 65, "dish": 60,
+            "plate": 55, "fork": 50, "drink": 45, "cafe": 40, "bar": 35, "bakery": 30,
+            "hotel": 25, "grocery": 20, "house": 15, "car": 10, "computer": 5, "keyboard": 2,
+            "phone": 1
+        };
+        const contextoInput = document.getElementById('contexto-input');
+        const contextoSubmit = document.getElementById('contexto-submit');
+        const contextoGuesses = document.getElementById('contexto-guesses');
+        const giftCardsContent = document.getElementById('gift-cards-content');
+        let guesses = [];
+
+        contextoSubmit.addEventListener('click', handleContextoGuess);
+        contextoInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { handleContextoGuess(); }
+        });
+
+        function handleContextoGuess() {
+            const guess = contextoInput.value.trim().toLowerCase();
+            contextoInput.value = '';
+            
+            if (guess === SECRET_WORD) {
+                document.getElementById('contexto-container').classList.add('hidden');
+                giftCardsContent.classList.remove('hidden');
+                return;
+            }
+
+            let score = SIMILARITY_DATA[guess] || Math.floor(Math.random() * 10) + 1;
+            guesses.push({ word: guess, score: score });
+            guesses.sort((a, b) => b.score - a.score);
+            
+            renderContextoGuesses();
+        }
+
+        function renderContextoGuesses() {
+            contextoGuesses.innerHTML = '';
+            guesses.forEach((guess) => {
+                const guessElement = document.createElement('div');
+                guessElement.classList.add('p-2', 'rounded', 'mb-2');
+                guessElement.innerHTML = `<span class="font-bold">${guess.word}</span> <span class="horrible-text">(${guess.score}%)</span>`;
+                contextoGuesses.appendChild(guessElement);
+            });
+        }
+        
+        // --- Initialization ---
+        window.onload = function() {
+            // Set initial tab to "Our Story"
+            switchTab('story-gate');
+
+            // Initialize Minesweeper
+            createBoard();
+            
+            // Initialize Fire Pit
+            createLog();
+            
+            // Start Date Selector animation
+            animate(0);
+            updateSelectedDate();
+
+            // Initialize Brand Inputs for Recipes tab
+            createBrandInputs();
+            
+            // Calculate and render reviews (must be done on load so calculateAverage is available)
+            // Note: Reviews will only be displayed after accepting terms, but the data is ready.
+            calculateAverage(reviewsData);
+        };
+    </script>
+</body>
+</html>
